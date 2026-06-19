@@ -91,12 +91,22 @@ function publicResetCount(slot) {
   return Math.max(0, slot - SERVER_START_SLOT);
 }
 
-function publicKeyMaterial(resetCount) {
-  return `${PAGE_TITLE}|reset${resetCount}|${TWEET_TIME}|${HIDDEN_COMMENT}`;
+function compactTime(value) {
+  return value.replace(/[^0-9]/g, "").slice(0, 12);
+}
+
+function foldClues(resetCount) {
+  const parts = [
+    PAGE_TITLE,
+    Number(resetCount).toString(36),
+    compactTime(TWEET_TIME),
+    HIDDEN_COMMENT.split("").reverse().join(""),
+  ];
+  return parts.join(":");
 }
 
 function derivePuzzleKey(resetCount) {
-  return sha256(publicKeyMaterial(resetCount));
+  return sha256(foldClues(resetCount));
 }
 
 function derivePrizeKey(answer, slot) {
@@ -125,13 +135,13 @@ function makeCipher() {
   const slot = currentSlot();
   const resetCount = publicResetCount(slot);
   const key = derivePuzzleKey(resetCount);
-  const iv = sha256(`${PUZZLE_ID}:public-iv:${resetCount}:${TWEET_TIME}`).subarray(0, 12);
+  const iv = sha256(`${PUZZLE_ID}:iv:${foldClues(resetCount)}`).subarray(0, 12);
   const prize = {
     message: "実はこの曲でした。",
     warning: "don't waste your time",
     url: TARGET_URL,
   };
-  const encrypted = encryptWith(key, prize, `${PUZZLE_ID}:reset${resetCount}:public`, iv);
+  const encrypted = encryptWith(key, prize, `${PUZZLE_ID}:r${Number(resetCount).toString(36)}`, iv);
   const visible = [encrypted.iv, encrypted.data, encrypted.tag].join(".");
   return {
     cipher: visible,

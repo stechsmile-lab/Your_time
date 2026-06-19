@@ -2,29 +2,17 @@
 
 白い画面に、30秒ごとに変化する暗号文だけを表示する暗号パズル。
 
-表示される暗号文は `iv.ciphertext.tag`。解く人はページ上の情報とX投稿の情報を集め、AES-GCMで本当に復号できる。
+表示される暗号文は `iv.ciphertext.tag`。解く人はページ上の情報とX投稿の情報を集め、AES-GCMで復号できる。
 
 ## Current Design
 
-鍵そのものは公開しない。代わりに、鍵の材料を分割して置く。
+鍵そのものは公開しない。代わりに、鍵の材料になる断片をページと投稿の周辺に分割して置く。
 
 ```text
-key_material = title + reset + tweet_time + hidden_comment
-AES key = SHA-256(key_material)
+visible clues + temporal clue + hidden clue -> SHA-256 -> AES-GCM key
 ```
 
-例:
-
-```text
-t-30|reset8|2026-06-20T00:30:00+09:00|waste
-```
-
-材料:
-
-- `title`: ブラウザタイトル。今は `t-30`
-- `reset`: 画面に表示されるリセット回数
-- `tweet_time`: X投稿時刻
-- `hidden_comment`: HTMLコメントに隠した単語
+具体的な組み立て方は作品側では明示しない。見える情報、時間、ソース内の微細な手がかりを拾って推測する。
 
 ## Run Locally
 

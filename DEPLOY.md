@@ -83,14 +83,8 @@ Do not commit real values for:
 - `TIME_ENIGMA_TARGET_URL`
 - `TIME_ENIGMA_SERVER_SECRET`
 
-The intended public key material is:
+The intended public key material is assembled from visible, temporal, and hidden clues.
 
 ```text
-title|resetN|tweet_time|hidden_comment
-```
-
-Example:
-
-```text
-t-30|reset8|2026-06-20T00:30:00+09:00|waste
+visible clues + temporal clue + hidden clue
 ```
