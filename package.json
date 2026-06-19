@@ -1,0 +1,13 @@
+{
+  "name": "time-enigma",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A time-rotating cryptographic puzzle for HAWKLINK.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
