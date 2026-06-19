@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: time-enigma
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INTERVAL_SECONDS
+        value: 30
+      - key: TIME_ENIGMA_TITLE
+        value: t-30
+      - key: TIME_ENIGMA_HIDDEN_COMMENT
+        value: waste
+      - key: TIME_ENIGMA_TWEET_TIME
+        sync: false
+      - key: TIME_ENIGMA_ANSWER
+        sync: false
+      - key: TIME_ENIGMA_TARGET_URL
+        sync: false
+      - key: TIME_ENIGMA_SERVER_SECRET
+        generateValue: true
